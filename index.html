@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Ultra v4.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+</head>
+<body>
+    <div class="space-bg">
+        <div class="nebula-1"></div>
+        <div class="nebula-2"></div>
+    </div>
+    
+    <div id="proctoring-warning">⚠️ ВНИМАНИЕ: ОБНАРУЖЕН ВЫХОД ИЗ СИСТЕМЫ</div>
+
+    <section id="auth-screen" class="screen auth-center">
+        <div class="auth-glass">
+            <div class="auth-header">
+                <div class="logo-circle"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <h1>IT <span>Учёба</span></h1>
+                <p>0.1 версия</p>
+            </div>
+            <div class="auth-body">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-tag"></i>
+                    <input type="text" id="login-name" placeholder="ФИО Студента">
+                </div>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <select id="login-group">
+                        <option value="ИБ-21">Группа ИБ-21</option>
+                        <option value="ПИ-22">Группа ПИ-22</option>
+                        <option value="ИВТ-23">Группа ИВТ-23</option>
+                    </select>
+                </div>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <select id="login-role">
+                        <option value="student">Роль: Студент</option>
+                        <option value="teacher">Роль: Преподаватель</option>
+                    </select>
+                </div>
+                <button class="glow-btn" onclick="Auth.login()">Начать обучение</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="app-shell" style="display: none;">
+        <nav class="floating-dock">
+            <div class="dock-content">
+                <div class="dock-btn active" data-screen="main" onclick="Auth.navigate('main', this)"><i class="fa-solid fa-house-user"></i></div>
+                <div class="dock-btn" data-screen="learn" onclick="Auth.navigate('learn', this)"><i class="fa-solid fa-code-merge"></i></div>
+                <div class="dock-btn teacher-only" data-screen="admin" onclick="Auth.navigate('admin', this)"><i class="fa-solid fa-gauge-high"></i></div>
+                <div class="dock-btn" data-screen="profile" onclick="Auth.navigate('profile', this)"><i class="fa-solid fa-fingerprint"></i></div>
+            </div>
+        </nav>
+
+        <main class="app-content">
+            <section id="main" class="screen">
+                <div class="hero-block">
+                    <h1 id="user-display-name">...</h1>
+                    <div class="session-info">
+                        <span id="display-role" class="role-tag">...</span>
+                        <span id="session-timer">00:00:00</span>
+                    </div>
+                </div>
+                
+                <div class="stats-container" id="stats-container"></div>
+                
+                <div class="glass-card big-card">
+                    <div class="card-title">
+                        <h3>Ваш текущий ранг</h3>
+                        <span id="prog-type" class="rank-name">Анализ...</span>
+                    </div>
+                    <div class="attendance-grid" id="attendance-box"></div>
+                </div>
+            </section>
+
+            <section id="learn" class="screen">
+                <div class="ide-header glass-card">
+                    <div class="tabs">
+                        <button class="tab-link active" id="btn-theory" onclick="Editor.setMode('theory')">Инструктаж</button>
+                        <button class="tab-link" id="btn-practice" onclick="Editor.setMode('practice')">Лабораторная</button>
+                    </div>
+                </div>
+                
+                <div id="theory-block" class="glass-card main-text-card">
+                    <h2 id="theory-title" class="grad-text"></h2>
+                    <div id="theory-content" class="theory-body"></div>
+                </div>
+
+                <div id="practice-block" style="display:none;">
+                    <div class="glass-card task-card">
+                        <h3 id="task-title"></h3>
+                        <p id="task-desc"></p>
+                    </div>
+                    <div class="editor-container glass-card">
+                        <div id="monaco-container"></div>
+                        <div class="console-wrapper">
+                            <div class="console-head">Terminal Output</div>
+                            <div id="output" class="console-text"></div>
+                        </div>
+                        <button class="glow-btn" onclick="Editor.run()">Скомпилировать и проверить</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin" class="screen">
+                <h2 class="grad-text">Мониторинг студентов</h2>
+                <div id="user-list" class="user-stack"></div>
+            </section>
+
+            <section id="profile" class="screen">
+                <div class="profile-layout glass-card">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h2 id="prof-name-display"></h2>
+                    <p id="prof-group-display"></p>
+                    <div class="profile-meta">
+                        <button class="glow-btn danger" onclick="Auth.logout()">Завершить сеанс</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="stats.js"></script>
+    <script src="editor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
